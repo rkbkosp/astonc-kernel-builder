@@ -158,7 +158,7 @@ if [[ "$KPM_ENABLED" == true ]]; then
   prepare_anykernel_arm64_toolset "AnyKernel3/tools"
   ANYKERNEL_BUSYBOX_ABI="arm64"
   ARM64_TOOLSET_REQUIRED=true
-elif [[ "$SOC" == sm8650 ]]; then
+elif [[ "$SOC" == sm8650 || "$PROFILE_ID" == sm8550-astonc-crdroid-lz4k ]]; then
   install_anykernel_arm64_magiskboot \
     "$MAGISK_APK_URL" \
     "$MAGISK_APK_SHA256" \
