@@ -126,6 +126,10 @@ if [[ -n "$OP12_A16_SOURCE_COMMITS" ]]; then
   fi
   KERNEL_COMMIT="${BASH_REMATCH[1]}"
   MODULES_COMMIT="${BASH_REMATCH[2]}"
+elif [[ "$PROFILE_ID" == sm8550-astonc-crdroid-lz4k ]]; then
+  # Compare the threshold candidate against the exact previously tested build.
+  KERNEL_COMMIT=b7e13d0148dd6ae56f8d72d6f9863429334d1e0c
+  MODULES_COMMIT=278e26271015598f27934b1f2e5a586828d07993
 else
   # Validate source branches before resolving optional root/patch dependencies.
   KERNEL_COMMIT="$(git_resolve_branch_commit "$KERNEL_REPO" "$KERNEL_BRANCH")"

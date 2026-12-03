@@ -423,6 +423,14 @@ BUILD_RESOURCE_MONITOR_PID=''
 COMPILE_SECONDS=$(($(date +%s) - COMPILE_STARTED_AT))
 
 BUILD_PHASE="post-build verification"
+if [[ "$PROFILE_ID" == sm8550-astonc-crdroid-lz4k ]]; then
+  for key in CONFIG_ZRAM CONFIG_ZSMALLOC CONFIG_ARM64_4K_PAGES; do
+    require_config_enabled out/.config "$key"
+  done
+  grep -Fxq 'kernel/drivers/block/zram/zram.ko' out/modules.builtin
+  grep -Fxq 'kernel/mm/zsmalloc.ko' out/modules.builtin
+  strings out/arch/arm64/boot/Image | grep -F 'raw storage threshold %zu bytes' >/dev/null
+fi
 KERNEL_RELEASE="$(make -s "${MAKE_ARGS[@]}" kernelrelease)"
 verify_kernel_release_identity "$KERNEL_RELEASE" "$KERNEL_COMMIT"
 if ! strings out/arch/arm64/boot/Image | grep -F "Linux version ${KERNEL_RELEASE} " >/dev/null; then
