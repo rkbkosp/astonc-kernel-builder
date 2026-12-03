@@ -218,6 +218,15 @@ if [[ "$ROM_GKI_MODULE_COMPAT" == 1 ]]; then
   }
 fi
 
+if [[ "${PROFILE_ID:-}" == sm8550-astonc-crdroid-lz4k ]]; then
+  require_config_enabled out/.config CONFIG_CRYPTO_LZ4K
+  require_config_enabled out/.config CONFIG_ZRAM_DEF_COMP_LZ4K
+  if ! grep -Fxq 'CONFIG_ZRAM_DEF_COMP="lz4k"' out/.config; then
+    echo '::error::Expected lz4k as the default ZRAM compressor.'
+    exit 1
+  fi
+fi
+
 if [[ "$KSU_TYPE" != "None" ]]; then
   require_config_enabled out/.config CONFIG_KSU
 fi

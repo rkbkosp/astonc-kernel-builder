@@ -9,7 +9,7 @@ on:
         description: Device and upstream source preset
         required: true
         type: choice
-        default: SM8550 | OnePlus 11 / 12R | LineageOS (recommended)
+        default: SM8550 | OnePlus Ace 3 | crDroid 17.0 + LZ4K
         options:
           - SM7550 | OnePlus Nord CE4 | development
           - SM7550 | OnePlus Nord CE4 | crDroid (recommended for crDroid)
@@ -19,6 +19,7 @@ on:
           - SM8550 | OnePlus 11 | LunarisOS
           - SM8550 | OnePlus 11 / 12R | LineageOS (recommended)
           - SM8550 | OnePlus 11 / 12R | crDroid
+          - SM8550 | OnePlus Ace 3 | crDroid 17.0 + LZ4K
           - SM8550 | OnePlus 12R | development
           - SM8550 | OnePlus 12R | Lunaris-AOSP
           - SM8650 | OnePlus 12 | OnePlus official
@@ -83,7 +84,7 @@ on:
         description: KernelSU / root add-on preset; batch options build three related variants
         required: true
         type: choice
-        default: No root changes
+        default: FinaSU + SUSFS + NoMount (experimental)
         options:
           - Build all 3 featured SUSFS variants (batch)
           - Build all 3 ZeroMount variants (batch)

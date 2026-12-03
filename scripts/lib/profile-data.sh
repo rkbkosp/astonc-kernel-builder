@@ -16,6 +16,7 @@ list_build_profiles() {
     "SM8550 | OnePlus 11 | LunarisOS" \
     "SM8550 | OnePlus 11 / 12R | LineageOS (recommended)" \
     "SM8550 | OnePlus 11 / 12R | crDroid" \
+    "SM8550 | OnePlus Ace 3 | crDroid 17.0 + LZ4K" \
     "SM8550 | OnePlus 12R | development" \
     "SM8550 | OnePlus 12R | Lunaris-AOSP" \
     "SM8650 | OnePlus 12 | OnePlus official" \
@@ -119,6 +120,18 @@ resolve_build_profile() {
       SOURCE_LAYOUT="community-flat"
       # Match the common and salami/aston device BoardConfig make flags.
       KERNEL_MAKE_FLAGS="CONFIG_OPLUS_DEVICE_DTBS=y CONFIG_SALAMI_DTB=y CONFIG_ASTON_DTB=y"
+      ;;
+    "SM8550 | OnePlus Ace 3 | crDroid 17.0 + LZ4K")
+      PROFILE_ID="sm8550-astonc-crdroid-lz4k"
+      SOC="sm8550"
+      TARGET_NAME="OnePlus Ace 3"
+      DEVICE_CODENAMES="astonc"
+      DEVICE_NAMES="astonc OP5CF9L1"
+      KERNEL_SOURCE="crdroidandroid"
+      SOURCE_LAYOUT="community-flat"
+      KERNEL_REPO_OVERRIDE="https://github.com/rkbkosp/android_kernel_oplus_sm8550.git"
+      REQUIRED_KERNEL_BRANCH="17.0"
+      KERNEL_MAKE_FLAGS="CONFIG_OPLUS_DEVICE_DTBS=y CONFIG_ASTON_DTB=y"
       ;;
     "SM8550 | OnePlus 12R | development")
       PROFILE_ID="sm8550-oneplus12r-dev"
