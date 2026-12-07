@@ -478,6 +478,15 @@ apply_susfs_full() {
     cp ./kernel_patches/include/linux/* ../include/linux/
   )
 
+  if [[ "$susfs_commit" == 10751e3c83f6e63f886cd2af937fd0a34463824b ]]; then
+    # Strip the upstream kernel_patches/ prefix to patch the copied kernel source.
+    if ! git apply -p2 "${SCRIPT_DIR}/patches/susfs-selinux-type-collision.patch"; then
+      echo "::error::Could not backport the SUSFS SELinux type collision fix."
+      return 1
+    fi
+    echo "[+] Backported SUSFS SELinux type collision fix (9d6eca490628)."
+  fi
+
   cp ./susfs/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch "${ksu_repo_dir}/"
   mkdir -p "${ksu_kernel_dir}/include/linux"
   cp ./susfs/kernel_patches/include/linux/* "${ksu_kernel_dir}/include/linux/"
